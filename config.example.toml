@@ -1,0 +1,34 @@
+# pgperf configuration
+#
+# Copy to ~/.config/pgperf/config.toml or pass --config <path> at startup.
+# Each [[databases]] block defines one connection. The first one is selected
+# at startup; switch with `c` (or click in the sidebar).
+
+# Refresh cadence in seconds. The TUI polls each active screen on this tick.
+refresh_interval = 2.0
+
+# Statement-timeout applied to all monitoring queries. Keeps a slow target
+# database from freezing the TUI.
+statement_timeout_ms = 3000
+
+# When true, queries that read pg_stat_statements will skip databases that
+# do not have the extension installed (instead of raising).
+graceful_missing_extensions = true
+
+[[databases]]
+name = "local"
+# Either provide a full URI...
+uri = "postgresql://postgres:postgres@localhost:5432/postgres"
+# ...or break it out (uri wins if both are set).
+# host = "localhost"
+# port = 5432
+# user = "postgres"
+# password = "postgres"
+# dbname = "postgres"
+# sslmode = "prefer"
+
+[[databases]]
+name = "staging-replica"
+uri = "postgresql://readonly:readonly@db-staging.internal:5432/app"
+# Mark replicas so the dashboard shows replication lag instead of WAL write rate.
+role = "replica"
