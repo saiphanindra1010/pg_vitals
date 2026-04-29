@@ -1,0 +1,133 @@
+/* pgperf — Textual CSS theme. Compact, dense, monitoring-friendly. */
+
+Screen {
+    layout: vertical;
+}
+
+#body {
+    layout: horizontal;
+    height: 1fr;
+}
+
+DbSidebar {
+    width: 24;
+    min-width: 18;
+    border-right: solid $primary 30%;
+    padding: 1;
+    background: $boost;
+}
+
+DbSidebar > .sidebar-title {
+    color: $accent;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+DbSidebar ListView {
+    background: transparent;
+    height: 1fr;
+}
+
+DbSidebar ListItem {
+    padding: 0 1;
+}
+
+DbSidebar ListItem.--highlight {
+    background: $accent 30%;
+}
+
+#main-tabs {
+    width: 1fr;
+    height: 1fr;
+}
+
+TabPane {
+    padding: 1 2;
+}
+
+/* Dashboard: 2x3 grid of metric cards. */
+.metric-grid {
+    layout: grid;
+    grid-size: 3 2;
+    grid-gutter: 1 2;
+    height: auto;
+    margin-bottom: 1;
+}
+
+MetricCard {
+    height: 5;
+    border: round $primary 50%;
+    padding: 0 1;
+    background: $surface;
+}
+
+MetricCard:focus {
+    border: round $accent;
+}
+
+MetricCard .metric-label {
+    color: $text-muted;
+    text-style: bold;
+    height: 1;
+}
+
+MetricCard .metric-value {
+    color: $accent;
+    text-style: bold;
+    height: 1;
+}
+
+MetricCard .metric-detail {
+    color: $text;
+    height: 1;
+}
+
+MetricCard.warn {
+    border: round $warning;
+}
+
+MetricCard.warn .metric-value {
+    color: $warning;
+}
+
+MetricCard.bad {
+    border: round $error;
+}
+
+MetricCard.bad .metric-value {
+    color: $error;
+}
+
+DataTable {
+    height: 1fr;
+}
+
+DataTable > .datatable--header {
+    background: $primary 30%;
+    text-style: bold;
+}
+
+#status-bar {
+    dock: bottom;
+    height: 1;
+    background: $boost;
+    color: $text-muted;
+    padding: 0 1;
+}
+
+.section-title {
+    text-style: bold;
+    color: $accent;
+    margin-bottom: 1;
+}
+
+#explain-input {
+    height: 8;
+    border: round $primary 50%;
+}
+
+#explain-output {
+    height: 1fr;
+    border: round $primary 50%;
+    padding: 1;
+}
