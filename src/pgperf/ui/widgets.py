@@ -1,9 +1,3 @@
-"""Reusable UI components.
-
-These widgets are used across multiple panes or form the core layout
-of the application (like the sidebar).
-"""
-
 from __future__ import annotations
 
 from typing import Literal
